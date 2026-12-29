@@ -1,0 +1,423 @@
+/* Partner-Seite (/partner). Farben, Karten, Knöpfe und Himmel kommen aus globals.css. */
+
+.pt {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+  overflow-x: clip;
+  /* Statusleiste, Dynamic Island und Home-Balken liegen über der Seite: nichts darf darunter beginnen oder enden */
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+}
+
+.pt > main {
+  display: grid;
+  gap: 14px;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.pt h1 {
+  font-family: var(--f-round);
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pt h2 {
+  font-family: var(--f-round);
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Der Schleier unter der Uhr stört ganz oben nur den Himmel: er kommt erst beim Scrollen. Ohne diese Technik ist er immer da. */
+@supports (animation-timeline: scroll()) {
+  .pt .topfade {
+    opacity: 0;
+    animation: pt-veil linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 20px;
+  }
+}
+
+@keyframes pt-veil {
+  to { opacity: 1; }
+}
+
+@media (max-width: 359px) {
+  .pt h1 {
+    font-size: 22px;
+  }
+}
+
+/* ---------- Kopf ---------- */
+.pt-h {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 6px;
+}
+
+.pt-eyebrow {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pt-switch {
+  flex: none;
+  width: 104px;
+}
+
+.pt-switch .seg-ind {
+  width: calc((100% - 6px) / 2);
+}
+
+.pt-switch button {
+  min-height: 32px;
+  padding: 0;
+  font-size: 12.5px;
+}
+
+/* ---------- Karten: feine Lichtkante oben ---------- */
+.pt .card {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    inset 0 0 0 1px var(--line),
+    0 18px 36px -26px rgb(8 3 20 / 0.9);
+}
+
+.pt-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.pt-card .field {
+  background: rgb(14 8 26 / 0.34);
+}
+
+.pt-card .field::placeholder {
+  color: var(--muted);
+}
+
+.pt-card textarea.field {
+  min-height: 132px;
+}
+
+.pt-card .row {
+  padding-block: 0;
+}
+
+.pt-left {
+  margin: -8px 4px 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Sticker: 4 × 2 ---------- */
+.pt-stickers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.pt-stickers button {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 25px;
+  line-height: 1;
+  transition:
+    transform 0.18s var(--e-tap),
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.pt-stickers button:active {
+  transform: scale(0.94);
+}
+
+.pt-stickers span {
+  transition: transform 0.4s var(--e-spring);
+}
+
+.pt-stickers button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--accent) 24%, transparent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.pt-stickers button[aria-pressed="true"] span {
+  transform: scale(1.14);
+}
+
+/* ---------- Rückmeldung direkt unter dem Knopf ---------- */
+.pt-status p {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--c) 13%, transparent);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.pt-status svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--c);
+}
+
+.pt-status .is-ok { --c: var(--fert); }
+.pt-status .is-warn { --c: var(--honey); }
+.pt-status .is-err { --c: var(--per); }
+
+/* ---------- Anmeldung ---------- */
+.pt-gate {
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 52px);
+  grid-template-rows: auto 1fr;
+}
+
+.pt-gate .pt-h {
+  align-items: center;
+}
+
+.pt-gate .pt-eyebrow {
+  margin: 0;
+}
+
+.pt-login {
+  align-self: center;
+  justify-items: center;
+  gap: 10px;
+  /* optisch in der Mitte: der Kopf darüber zählt mit */
+  margin-bottom: 48px;
+  padding: 26px 20px 20px;
+  text-align: center;
+}
+
+.pt-login h1 {
+  font-size: 23px;
+}
+
+.pt-lead {
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.pt-login label {
+  justify-self: start;
+  margin: 10px 4px -4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.pt-login .field {
+  min-height: 50px;
+}
+
+.pt-login > :last-child {
+  width: 100%;
+}
+
+/* ---------- Zuletzt gesendet ---------- */
+.pt-recent-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 16px;
+  border-radius: 24px;
+  text-align: left;
+}
+
+.pt-count {
+  min-width: 26px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 20%, transparent);
+  color: var(--accent-strong);
+  font-family: var(--f-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.pt-recent-h svg {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--muted);
+  transform: rotate(90deg);
+  transition: transform 0.35s var(--e-out);
+}
+
+.pt-recent-h[aria-expanded="true"] svg {
+  transform: rotate(270deg);
+}
+
+.pt-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s var(--e-out),
+    opacity 0.25s;
+}
+
+.pt-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.pt-fold ul {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 10px;
+}
+
+/* als Abstand statt Innenabstand: der bliebe zugeklappt sichtbar */
+.pt-fold ul::after {
+  content: "";
+  height: 2px;
+}
+
+.pt-fold li {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--surface-2);
+}
+
+.pt-fold li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.pt-fold li p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pt-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.pt-tile svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-strong);
+}
+
+.pt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pt-meta time {
+  margin-right: 2px;
+}
+
+.pt-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(203 184 255 / 0.1);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pt-tag svg {
+  width: 11px;
+  height: 11px;
+}
+
+.pt-tag.is-ok {
+  background: color-mix(in oklab, var(--sage) 15%, transparent);
+  color: var(--sage-t);
+}
+
+.pt-tag.is-love {
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+  color: var(--accent-strong);
+}
+
+/* ---------- Push auf diesem Gerät ---------- */
+.pt-push {
+  gap: 12px;
+}
+
+.pt-push-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pt-push-h h2 {
+  flex: 1;
+  min-width: 0;
+}
+
+.pt-push > p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.pt-quiet {
+  justify-self: start;
+  min-height: 44px;
+  margin: -8px 0 -10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+}

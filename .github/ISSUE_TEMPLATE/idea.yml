@@ -1,0 +1,15 @@
+name: Idea · Idee
+description: What would make Purrhythm better? · Was würde Purrhythm besser machen?
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or annoying? · Was fehlt oder stört?
+      description: Please describe the situation without real cycle data. · Bitte ohne echte Zyklusdaten beschreiben.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · Deine Idee

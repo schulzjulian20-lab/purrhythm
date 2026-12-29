@@ -1,0 +1,46 @@
+name: Publish to GitHub Pages
+
+# Start it yourself: Actions → Publish to GitHub Pages → Run workflow.
+# In the original repository it also runs on every push to main. It publishes only if all tests pass.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    # Forks never publish on their own
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'schulzjulian20-lab/purrhythm'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:static
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Text of the legal notice on the hosted site. A secret, so that it does not show up in the public log.
+          IMPRINT: ${{ secrets.IMPRINT }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: deploy
+        uses: actions/deploy-pages@v5

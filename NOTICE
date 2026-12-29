@@ -1,0 +1,26 @@
+Images
+
+The cat illustrations of Purrhythm (public/cat-art/) were created by Julian Schulz with AI
+image generation. The template was a photo of a cat taken by Julian Schulz;
+the photo is not part of this repository.
+
+The illustrations, the app icons in public/icons/,
+src/app/favicon.ico and the screenshots in docs/images/ are licensed under
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
+full text in docs/LICENSE-ASSETS.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Fonts
+
+Nunito, Plus Jakarta Sans and Caveat are downloaded at build time and shipped with the built app.
+They are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+Code
+
+Source code: MIT, see LICENSE.
+
+The dither pattern in src/components/dither.ts and scripts/make-dither.mjs is adapted from Dither Kit
+(https://github.com/Boring-Software-Inc/dither-kit, MIT License, declared in its package.json).

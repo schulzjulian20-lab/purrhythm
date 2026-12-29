@@ -1,0 +1,222 @@
+/* ============================================================
+   Punktraster als zweites Material der App
+   Bedeutung:   dichter = stärker (Blutung, Energie, Schmerzen); lückig = geschätzt (Ring, Kalender, siehe globals.css)
+   Stimmung:    Schein der Katze, Knöpfe, Auswahl, Spiele. Kein Raster im Hintergrund von Seiten, Karten und Fenstern
+   Bewegung:    Hinweise und Tag/Nacht setzen sich aus Punkten zusammen
+   Die Kacheln stehen in dither-tiles.css, eine Kachel ist 4 Zellen breit.
+   ============================================================ */
+
+@keyframes dissolve {
+  0% { -webkit-mask-image: var(--dots-1); mask-image: var(--dots-1); }
+  15% { -webkit-mask-image: var(--dots-2); mask-image: var(--dots-2); }
+  30% { -webkit-mask-image: var(--dots-3); mask-image: var(--dots-3); }
+  45% { -webkit-mask-image: var(--dots-4); mask-image: var(--dots-4); }
+  60% { -webkit-mask-image: var(--dots-5); mask-image: var(--dots-5); }
+  75% { -webkit-mask-image: var(--dots-6); mask-image: var(--dots-6); }
+  90%, 100% { -webkit-mask-image: var(--dots-7); mask-image: var(--dots-7); }
+}
+
+/* ---------- Katze: Schein aus Punkten ---------- */
+.cat-glow,
+:root[data-theme="day"] .cat-glow {
+  width: 132%;
+  height: 132%;
+  margin: -66% 0 0 -66%;
+  background: var(--accent);
+  -webkit-mask: var(--dots-halo) center / 100% no-repeat;
+  mask: var(--dots-halo) center / 100% no-repeat;
+  animation-name: glowDots;
+}
+
+@keyframes glowDots {
+  0%, 100% { opacity: 0.26; }
+  50% { opacity: 0.42; }
+}
+
+/* ---------- Gefüllte Flächen: Raster am Rand, die Mitte bleibt ruhig ---------- */
+.btn-p,
+.fab,
+.vt-ind,
+.mood,
+.mt,
+.fl2,
+.sp,
+.sx-b {
+  isolation: isolate;
+}
+
+.btn-p,
+.mood,
+.mt,
+.fl2,
+.sp,
+.sx-b {
+  position: relative;
+}
+
+.btn-p::before,
+.fab::before,
+.vt-ind::before,
+.mood::before,
+.mt::before,
+.fl2::before,
+.sp::before,
+.sx-b::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.btn-p::before,
+.vt-ind::before {
+  background: var(--accent-strong);
+  -webkit-mask: var(--dots-up) 0 100% / 8px 64px repeat-x;
+  mask: var(--dots-up) 0 100% / 8px 64px repeat-x;
+}
+
+.btn-p::before { transition: transform 0.35s var(--e-tap); clip-path: inset(0 round 999px); }
+:root[data-theme="night"] :is(.btn-p, .fab, .vt-ind)::before { background: #fff; opacity: 0.45; }
+
+.fab::before {
+  background: var(--accent-strong);
+  -webkit-mask: var(--dots-up) 0 100% / 12px 72px repeat-x;
+  mask: var(--dots-up) 0 100% / 12px 72px repeat-x;
+}
+
+/* ---------- Auswahl: die Farbe steigt als Raster auf ---------- */
+.mood::before,
+.mt::before,
+.fl2::before,
+.sp::before,
+.sx-b::before {
+  --c: var(--mt, var(--pt, var(--per)));
+  background: var(--c);
+  opacity: 0;
+  -webkit-mask: var(--dots-up) 0 100% / 8px 64px repeat-x;
+  mask: var(--dots-up) 0 100% / 8px 64px repeat-x;
+  transform: translateY(35%);
+  clip-path: inset(0);
+  transition: opacity 0.3s var(--e-tap), transform 0.45s var(--e-out);
+}
+
+:is(.mood, .mt, .fl2, .sp, .sx-b)[aria-pressed="true"]::before { opacity: 0.4; transform: none; clip-path: inset(0 round var(--r, 15px)); }
+.mt, .fl2, .sx-b { --r: 18px; }
+.sp { --r: 999px; }
+.sx-pair .sx-b { --r: 16px; }
+.fl2.is-none::before { background: var(--faint); }
+
+/* ---------- Stärke: dichter = mehr ---------- */
+.lvs-track { height: 18px; margin-top: -9px; }
+
+.lvs-fill {
+  border-radius: 0;
+  background: var(--lc);
+}
+
+.lvs-track::after {
+  /* gleiche Punkte über die ganze Spur; die Füllung legt sie frei */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lc);
+  opacity: 0.16;
+}
+
+.lvs-fill,
+.lvs-track::after {
+  -webkit-mask: var(--dots-track) 0 0 / 384px 12px repeat-y;
+  mask: var(--dots-track) 0 0 / 384px 12px repeat-y;
+}
+
+@media (min-width: 430px) {
+  .lvs-fill,
+  .lvs-track::after { -webkit-mask-size: 512px 16px; mask-size: 512px 16px; }
+}
+
+/* ---------- Fenster und Hinweise ---------- */
+.toast.on {
+  -webkit-mask-size: 8px 8px;
+  mask-size: 8px 8px;
+  animation: dissolve 0.32s linear;
+}
+
+/* ---------- Verlauf ---------- */
+.dots-cat[data-ready] { opacity: 0.6; }
+.kn-phase .dots-cat { top: 8px; right: 10px; width: 92px; height: 92px; background: var(--pc); }
+.kn-phase:has(.dots-cat) .kn-ph-h { padding-right: 92px; }
+
+/* ---------- Spiele ---------- */
+/* Jede Farbe hat ihr eigenes Muster: hübscher und auch ohne Farbsehen zu unterscheiden */
+.bb-c.fill { position: relative; overflow: hidden; }
+
+.bb-c.fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--bc) 55%, #3a2952);
+  opacity: 0.55;
+  -webkit-mask: var(--tex) var(--tex-at, 0 100%) / var(--tex-s, 12px 12px);
+  mask: var(--tex) var(--tex-at, 0 100%) / var(--tex-s, 12px 12px);
+}
+
+.c-lavender { --tex: var(--tex-up); --tex-s: 100% 100%; }
+.c-rose { --tex: var(--dots-2); }
+.c-teal { --tex: var(--tex-side); --tex-s: 100% 100%; }
+.c-amber { --tex: var(--tex-down); --tex-s: 100% 100%; }
+.c-plum { --tex: var(--tex-ring); --tex-s: 100% 100%; }
+
+.bb-burst {
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
+  animation: burst 0.5s var(--dl) cubic-bezier(0.5, 0, 0.75, 0) both, dissolve 0.4s calc(var(--dl) + 80ms) linear reverse;
+}
+
+.ps-l { position: relative; overflow: hidden; }
+
+.ps-l::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--f) 62%, #3a2952);
+  opacity: 0.5;
+  -webkit-mask: var(--dots-up) 0 100% / 8px 64px repeat-x;
+  mask: var(--dots-up) 0 100% / 8px 64px repeat-x;
+}
+
+.spg-c { position: relative; overflow: hidden; }
+
+.spg-c.on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sc);
+  opacity: 0.38;
+  -webkit-mask: var(--dots-3) 0 0 / 12px 12px;
+  mask: var(--dots-3) 0 0 / 12px 12px;
+}
+
+.g-over { background: color-mix(in oklab, var(--sheet) 45%, transparent); isolation: isolate; }
+
+.g-over::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0.55;
+  -webkit-mask: var(--dots-up) 0 100% / 32px 100% repeat-x;
+  mask: var(--dots-up) 0 100% / 32px 100% repeat-x;
+}
+
+.g-over-card { position: relative; }
+.g-over-card .dots-cat { position: static; display: block; width: 120px; height: 120px; margin: -6px auto 4px; }
+
+/* Einstieg: etwas größere Punktsonne, die den Text nicht berührt */
+.ob-hero .ob-cat .cat-glow { width: 136%; height: 136%; margin: -68% 0 0 -68%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast.on { animation: none; }
+}

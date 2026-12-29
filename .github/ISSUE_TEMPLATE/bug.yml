@@ -1,0 +1,37 @@
+name: Something doesn't work · Etwas geht nicht
+description: English or German, both are fine. · Deutsch oder Englisch, beides ist in Ordnung.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't post real cycle data.** Use made-up dates and check screenshots before you upload them.
+        **Bitte keine echten Zyklusdaten posten.** Nimm erfundene Daten und prüfe Bilder vor dem Hochladen.
+        Security problem? Report it privately in the **Security** tab. · Sicherheitslücke? Bitte vertraulich im Reiter **Security** melden.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · Was ist passiert, und was hättest du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it · Schritte zum Nachstellen
+      placeholder: "1. Calendar → Log period\n2. …"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser · Gerät und Browser
+      placeholder: iPhone 15, iOS 26, installed app
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy · Datenschutz
+      options:
+        - label: This report contains no real health data. · Diese Meldung enthält keine echten Gesundheitsdaten.
+          required: true
