@@ -4,7 +4,7 @@
 
 Purrhythm is a free, open source diary for your period, cycle or pill. **No account, no tracking, no cloud.** Everything you log stays in your browser and works offline.
 
-**[Open the app](https://schulzjulian20-lab.github.io/purrhythm/)** · **[Try the demo](https://schulzjulian20-lab.github.io/purrhythm/?demo=cycle)** (sample data, nothing is saved) · **[See every feature](docs/GUIDE.md)**
+**[Open the app](https://schulzjulian20-lab.github.io/purrhythm/)** · **[Try the demo](https://schulzjulian20-lab.github.io/purrhythm/?demo=cycle)** (sample data, nothing is saved) · **[Watch the 1-min video](https://youtu.be/G1IW15OI5uk)** · **[See every feature](docs/GUIDE.md)**
 
 ## Start now
 

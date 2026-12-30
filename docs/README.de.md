@@ -4,7 +4,7 @@
 
 Purrhythm ist ein kostenloses, quelloffenes Tagebuch für Periode, Zyklus oder Pille. **Ohne Konto, ohne Tracking, ohne Cloud.** Was du einträgst, bleibt in deinem Browser und funktioniert auch offline.
 
-**[App öffnen](https://schulzjulian20-lab.github.io/purrhythm/)** · **[Demo ausprobieren](https://schulzjulian20-lab.github.io/purrhythm/?demo=cycle)** (Beispieldaten, nichts wird gespeichert) · **[Alle Funktionen](GUIDE.de.md)**
+**[App öffnen](https://schulzjulian20-lab.github.io/purrhythm/)** · **[Demo ausprobieren](https://schulzjulian20-lab.github.io/purrhythm/?demo=cycle)** (Beispieldaten, nichts wird gespeichert) · **[1-Min.-Video ansehen](https://youtu.be/G1IW15OI5uk)** · **[Alle Funktionen](GUIDE.de.md)**
 
 ## Sofort loslegen
 
